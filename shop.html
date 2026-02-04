@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sherlock Holmes - Shop</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&amp;family=Cinzel+Decorative:wght@700&amp;family=Playfair+Display:wght@400;700&amp;family=Cormorant+Garamond:wght@400;600&amp;display=swap"
+        rel="stylesheet">
+
+    <style>
+        body {
+            margin: 0;
+            background: linear-gradient(rgba(0, 0, 0, 0.276), rgba(0, 0, 0, 0.5)), url('image/london-dark.jpg') center/cover no-repeat fixed;
+            color: white;
+            font-family: 'Cormorant Garamond', serif;
+            overflow-x: hidden;
+        }
+
+        nav {
+            position: sticky;
+            top: 0;
+            left: 0;
+            right: 0;
+            width: 100%;
+            padding: 16px 24px;
+            z-index: 1000;
+            background: linear-gradient(rgba(55, 38, 18, .90),
+                    rgba(35, 24, 10, .90));
+            border-bottom: 2px solid #d4af37;
+        }
+
+        .menu {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .menu a {
+            color: #f1e2b6;
+            margin: 6px 18px;
+            text-decoration: none;
+            letter-spacing: 1.2px;
+            font-weight: bold;
+            transition: .4s;
+            font-family: 'Cinzel Decorative', serif;
+
+        }
+
+        .menu a:hover {
+      color: #d4af37;
+      text-shadow: 0 0 5px #d4af37;
+      transform: translateY(-2px);
+    }
+
+    .menu a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -4px;
+            left: 50%;
+            background: #d4af37;
+            transition: width 0.3s ease, left 0.3s ease;
+        }
+
+        .menu a:hover::after {
+            width: 100%;
+            left: 0;
+        }
+
+
+        .header {
+            position: relative;
+            text-align: center;
+            padding: 120px 20px;
+            overflow: hidden;
+
+        }
+
+        .header-content {
+            position: relative;
+            z-index: 2;
+        }
+
+        .header h1 {
+            font-family: 'Cinzel Decorative', serif;
+            color: #d4af37;
+            font-size: 62px;
+            letter-spacing: 2px;
+            text-shadow: 4px 4px 10px #000;
+            margin: 0;
+        }
+
+        .header p {
+            font-size: 25px;
+        }
+
+
+
+        .container {
+            max-width: 1500px;
+            margin: auto;
+            padding: 30px 70px;
+        }
+
+        .main-box {
+            background: rgba(0, 0, 0, 0.85);
+            margin-bottom: 60px;
+            border: 1px solid #d4af37;
+            padding: 40px;
+        }
+
+        .main-title {
+            font-family: 'Cinzel', serif;
+            letter-spacing: 4px;
+            color: #d4af37;
+            font-size: 25px;
+            border-bottom: 2px double #d4af37;
+            text-align: center;
+            padding-bottom: 20px;
+            margin-bottom: 30px;
+        }
+
+        .category {
+            font-family: 'Cinzel', serif;
+            color: #cbb37a;
+            font-size: 22px;
+            margin: 30px 0 20px;
+            border-left: 4px solid var(--gold);
+            padding-left: 15px;
+        }
+
+        .books {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 20px;
+
+        }
+
+        .book-card {
+            background: linear-gradient(135deg, #1a1a1a 0%, #0d0d0d 100%);
+            border: 2px solid rgba(212, 175, 55, 0.3);
+            border-radius: 8px;
+            padding: 30px 25px;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            position: relative;
+            overflow: hidden;
+            min-height: 280px;
+        }
+
+        .book-card::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(135deg, rgba(212, 175, 55, 0.1) 0%, transparent 50%, rgba(212, 175, 55, 0.1) 100%);
+            opacity: 0;
+            transition: opacity 0.4s ease;
+        }
+
+        .book-card::after {
+            content: "";
+            position: absolute;
+            top: 12px;
+            left: 12px;
+            right: 12px;
+            bottom: 12px;
+            border: 1px solid rgba(212, 175, 55, 0.2);
+            border-radius: 4px;
+            pointer-events: none;
+            transition: all 0.4s ease;
+        }
+
+        .book-card:hover {
+            border-color: #d4af37;
+            background: linear-gradient(135deg, #2a2a2a 0%, #1a1a1a 100%);
+            box-shadow: 0 12px 40px rgba(212, 175, 55, 0.4), 0 0 60px rgba(212, 175, 55, 0.2);
+            transform: translateY(-8px) scale(1.02);
+        }
+
+        .book-card:hover::before {
+            opacity: 1;
+        }
+
+        .book-card:hover::after {
+            top: 8px;
+            left: 8px;
+            right: 8px;
+            bottom: 8px;
+            border-color: rgba(212, 175, 55, 0.5);
+        }
+
+        .book-card>div {
+            position: relative;
+            z-index: 2;
+        }
+
+        .book-card h4 {
+            color: #d4af37;
+            margin: 0 0 15px 0;
+            font-family: 'Cinzel', serif;
+            font-size: 1.3rem;
+            letter-spacing: 1px;
+            text-shadow: 0 2px 8px rgba(0, 0, 0, 0.8);
+        }
+
+        .book-card p {
+            font-size: 16.5px;
+            color: #bbb;
+            line-height: 1.6;
+            margin: 0;
+        }
+
+        .price {
+            color: #d4af37;
+            font-weight: bold;
+            margin-top: 20px;
+            display: block;
+            font-size: 1.1rem;
+            font-family: 'Cinzel', serif;
+            letter-spacing: 1px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .buy-btn {
+            display: inline-block;
+            margin-top: 15px;
+            text-align: center;
+            padding: 12px 25px;
+            border: 1px solid #d4af37;
+            color: #d4af37;
+            text-decoration: none;
+            font-size: 0.85rem;
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(212, 175, 55, 0.2);
+            position: relative;
+            z-index: 2;
+            font-family: 'Cinzel', serif;
+        }
+
+        .buy-btn:hover {
+            background: #d4af37;
+            color: #000;
+            transform: scale(1.05);
+            box-shadow: 0 6px 20px rgba(212, 175, 55, 0.5);
+        }
+
+        footer {
+            text-align: center;
+            padding: 50px 12px;
+            color: #d4af37;
+            border-top: 2px solid rgba(212, 175, 55, 0.3);
+            background: linear-gradient(to bottom, rgba(0, 0, 0, 0) 0%, rgba(0, 0, 0, 0.9) 100%);
+            font-family: 'Cinzel', serif;
+            letter-spacing: 1.5px;
+            margin-top: 80px;
+        }
+
+        footer p {
+            margin: 0;
+            font-size: 0.95rem;
+        }
+
+        @keyframes riseIn {
+            from {
+                opacity: 0;
+                transform: translateY(70px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .riseIn {
+            opacity: 0;
+            animation: riseIn 0.9s ease forwards;
+        }
+    </style>
+
+</head>
+
+<body>
+    <nav>
+        <div class="menu">
+            <a href="index.html">HOME</a>
+            <a href="history.html">HISTORY</a>
+            <a href="museum.html">MUSEUM</a>
+            <a href="gallery.html">GALLERY</a>
+            <a href="news.html">NEWS</a>
+            <a href="shop.html">SHOP</a>
+            <a href="payment.html">PAYMENT</a>
+            <a href="application.html">APPLICATION</a>
+            <a href="portal.html">MEMBER PORTAL</a>
+        </div>
+    </nav>
+
+    <header class="header">
+        <div class="header-content riseIn">
+            <h1>The Baker Street Bookshop</h1>
+            <p>Authentic 19th Century Literary Collections</p>
+        </div>
+    </header>
+
+    <div class="container riseIn">
+        <div class="main-box">
+            <h2 class="main-title">SRI LANKAN ARCHIVE (LOCAL PRINTS)</h2>
+
+            <div class="category">Main Novels (Sinhala Editions)</div>
+            <div class="books">
+                <div class="book-card">
+                    <div>
+                        <h4>The Hound of the Baskervilles</h4>
+                        <p>Local edition of the most famous moors mystery.</p>
+                    </div><span class="price">LKR 850</span><a href="#" class="buy-btn">Acquire Edition</a>
+                </div>
+                <div class="book-card">
+                    <div>
+                        <h4>A Study in Scarlet</h4>
+                        <p>The dawn of the detective duo in Sinhala.</p>
+                    </div><span class="price">LKR 750</span><a href="#" class="buy-btn">Acquire Edition</a>
+                </div>
+                <div class="book-card">
+                    <div>
+                        <h4>The Sign of the Four</h4>
+                        <p>Classic mystery of treasure and betrayal.</p>
+                    </div><span class="price">LKR 750</span><a href="#" class="buy-btn">Acquire Edition</a>
+                </div>
+                <div class="book-card">
+                    <div>
+                        <h4>Mystery of Baker Street</h4>
+                        <p>Local canonical adaptation of the 221B mysteries.</p>
+                    </div><span class="price">LKR 650</span><a href="#" class="buy-btn">Acquire Edition</a>
+                </div>
+                <div class="book-card">
+                    <div>
+                        <h4>Moriarty’s Challenge</h4>
+                        <p>The ultimate duel with the criminal mastermind.</p>
+                    </div><span class="price">LKR 650</span><a href="#" class="buy-btn">Acquire Edition</a>
+                </div>
+                <div class="book-card">
+                    <div>
+                        <h4>The Final Problem</h4>
+                        <p>The Reichenbach Falls encounter in local print.</p>
+                    </div><span class="price">LKR 600</span><a href="#" class="buy-btn">Acquire Edition</a>
+                </div>
+            </div>
+
+            <div class="category">Short Story Collections</div>
+            <div class="books">
+                <div class="book-card">
+                    <div>
+                        <h4>The Red-Headed League</h4>
+                        <p>Sinhala translation of the iconic mystery.</p>
+                    </div><span class="price">LKR 550</span><a href="#" class="buy-btn">Acquire Edition</a>
+                </div>
+                <div class="book-card">
+                    <div>
+                        <h4>Silver Blaze</h4>
+                        <p>The curious incident of the dog in the night-time.</p>
+                    </div><span class="price">LKR 550</span><a href="#" class="buy-btn">Acquire Edition</a>
+                </div>
+                <div class="book-card">
+                    <div>
+                        <h4>A Scandal in Bohemia</h4>
+                        <p>The appearance of Irene Adler in local script.</p>
+                    </div><span class="price">LKR 550</span><a href="#" class="buy-btn">Acquire Edition</a>
+                </div>
+            </div>
+
+            <div class="category">Complete Omnibus & Collector’s Editions</div>
+            <div class="books">
+                <div class="book-card">
+                    <div>
+                        <h4>The Complete Novels</h4>
+                        <p>All 4 novels in one majestic volume.</p>
+                    </div><span class="price">LKR 3800</span><a href="#" class="buy-btn">Acquire Edition</a>
+                </div>
+                <div class="book-card">
+                    <div>
+                        <h4>Special Collector’s Set (8 Books)</h4>
+                        <p>The definitive Sri Lankan collection.</p>
+                    </div><span class="price">LKR 9500</span><a href="#" class="buy-btn">Acquire Edition</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="main-box">
+            <h2 class="main-title">INTERNATIONAL SHOP SECTION</h2>
+
+            <div class="category">The Foreign Canon (Original Novels)</div>
+            <div class="books">
+                <div class="book-card">
+                    <div>
+                        <h4>A Study in Scarlet (1887)</h4>
+                        <p>Imported archival facsimile.</p>
+                    </div><span class="price">USD 22.00</span><a href="#" class="buy-btn">Order Overseas</a>
+                </div>
+                <div class="book-card">
+                    <div>
+                        <h4>The Hound of the Baskervilles (1902)</h4>
+                        <p>Premium UK hardcover edition.</p>
+                    </div><span class="price">USD 28.00</span><a href="#" class="buy-btn">Order Overseas</a>
+                </div>
+                <div class="book-card">
+                    <div>
+                        <h4>The Adventures of Sherlock Holmes</h4>
+                        <p>Standard Penguin Classics edition.</p>
+                    </div><span class="price">USD 15.00</span><a href="#" class="buy-btn">Order Overseas</a>
+                </div>
+            </div>
+
+            <div class="category">Special & Academic Editions</div>
+            <div class="books">
+                <div class="book-card">
+                    <div>
+                        <h4>The Annotated Sherlock Holmes</h4>
+                        <p>Massive 2-volume set with historical notes.</p>
+                    </div><span class="price">USD 85.00</span><a href="#" class="buy-btn">Order Overseas</a>
+                </div>
+                <div class="book-card">
+                    <div>
+                        <h4>Leather-Bound Collector’s Edition</h4>
+                        <p>Gilded edges and premium leather finish.</p>
+                    </div><span class="price">USD 120.00</span><a href="#" class="buy-btn">Order Overseas</a>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <footer>
+        <p>© 2026 SHERLOCK HOLMES SOCIETY | BAKER STREET LONDON</p>
+    </footer>
+</body>
+
+</html>

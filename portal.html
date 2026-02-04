@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sherlock Holmes - Member Portal</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&amp;family=Cinzel+Decorative:wght@700&amp;family=Playfair+Display:wght@400;700&amp;family=Cormorant+Garamond:wght@400;600&amp;display=swap"
+        rel="stylesheet">
+    <style>
+        html,
+        body {
+            margin: 0;
+            background-color: #000;
+            background: linear-gradient(rgba(0, 0, 0, 0.276), rgba(0, 0, 0, 0.5)), url(image/portal-bg-v1.jpg)no-repeat center/cover fixed;
+            width: 100%;
+            overflow-x: hidden;
+        }
+
+        .character {
+            position: fixed;
+            bottom: 0;
+            width: 320px;
+            height: auto;
+            opacity: 1;
+            max-width: 100%;
+            filter:
+                drop-shadow(0 0 40px rgba(0, 0, 0, 0.9)) brightness(1.15) contrast(1.2);
+            z-index: 1;
+            animation: riseIn 2.2s ease forwards;
+        }
+
+        .holmes {
+            left: 3%;
+            top: 3%;
+        }
+
+        .watson {
+            right: 3%;
+            top: 3%;
+        }
+
+
+        @keyframes riseIn {
+            from {
+                opacity: 0;
+                transform: translateY(70px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+
+
+
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            width: 100%;
+            padding: 16px 24px;
+            z-index: 1000;
+            background: linear-gradient(rgba(55, 38, 18, .90),
+                    rgba(35, 24, 10, .90));
+            border-bottom: 2px solid #d4af37;
+        }
+
+        .menu {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .menu a {
+            color: #f1e2b6;
+            margin: 6px 18px;
+            text-decoration: none;
+            letter-spacing: 1.2px;
+            font-weight: bold;
+            transition: .4s;
+            font-family: 'Cinzel Decorative', serif;
+
+        }
+
+        .menu a:hover {
+            color: #d4af37;
+            text-shadow: 0 0 5px #d4af37;
+            transform: translateY(-2px);
+        }
+
+        .menu a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -4px;
+            left: 50%;
+            background: #d4af37;
+            transition: width 0.3s ease, left 0.3s ease;
+        }
+
+        .menu a:hover::after {
+            width: 100%;
+            left: 0;
+        }
+
+
+        .container {
+            position: relative;
+            z-index: 5;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+
+            min-height: 100vh;
+            padding: 120px 20px 60px;
+        }
+
+        .portal-box {
+            border: 1px solid #d4af37;
+            padding: 70px 45px;
+            position: relative;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.5);
+            overflow-y: auto;
+            background: rgba(0, 0, 0, 0.568);
+            border-radius: 18px;
+            margin-top: -30px;
+        }
+
+
+
+
+        .portal-box h1 {
+            font-family: 'Cinzel Decorative', serif;
+            font-size: 42px;
+            letter-spacing: 2px;
+            color: #d4af37;
+            text-shadow: 2px 2px 8px #000;
+        }
+
+        .description {
+            font-family: 'Playfair Display', serif;
+            font-style: italic;
+            display: flex;
+            justify-content: center;
+            color: #d4af37;
+            font-weight: bold;
+
+            margin-bottom: 40px;
+        }
+
+        form {
+            display: flex;
+            flex-direction: column;
+            display: grid;
+            gap: 15px;
+        }
+
+        label {
+            display: block;
+            text-align: left;
+            font-size: 16px;
+            color: #e0d4b0;
+        }
+
+        input {
+            background: rgba(255, 255, 255, 0.135);
+            border: rgba(255, 255, 255, 0.6);
+            padding: 20px;
+            color: #ffffff;
+            font-size: 16px;
+            border-radius: 5px;
+        }
+
+        input::placeholder {
+            color: #ffffff9f;
+            font-family: 'Playfair Display', serif;
+        }
+
+
+        button {
+            width: 100%;
+            margin-top: 30px;
+            padding: 14px;
+            background: #d4af37;
+            border: none;
+            border-radius: 10px;
+            font-family: 'Cinzel', serif;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        button:hover {
+            transform: translateY(-3px);
+            filter: brightness(1.1);
+            box-shadow: 0 0 15px rgba(255, 209, 58, 0.6),
+                0 0 30px rgba(245, 199, 47, 0.801);
+        }
+
+
+
+        @media (max-width:1100px) {
+            .character {
+                display: none;
+            }
+        }
+
+        footer {
+            text-align: center;
+            padding: 50px 12px;
+            color: #d4af37;
+            border-top: 2px solid rgba(212, 175, 55, 0.3);
+            background: linear-gradient(to bottom, rgba(0, 0, 0, 0) 0%, rgba(0, 0, 0, 0.9) 100%);
+            font-family: 'Cinzel', serif;
+            letter-spacing: 1px;
+            margin-top: 80px;
+        }
+
+        footer p {
+            margin: 0;
+            font-size: 0.95rem;
+        }
+    </style>
+</head>
+
+
+<body>
+
+    <img src="image/holmes-portrait.png" class="character holmes" alt="Sherlock Holmes">
+    <img src="image/watson-portrait- (2).png" class="character watson" alt="Dr. Watson">
+
+    <nav>
+        <div class="menu">
+            <a href="index.html">HOME</a>
+            <a href="history.html">HISTORY</a>
+            <a href="museum.html">MUSEUM</a>
+            <a href="gallery.html">GALLERY</a>
+            <a href="news.html">NEWS</a>
+            <a href="shop.html">SHOP</a>
+            <a href="payment.html">PAYMENT</a>
+            <a href="application.html">APPLICATION</a>
+            <a href="portal.html">MEMBER PORTAL</a>
+        </div>
+    </nav>
+
+    <div class="container">
+        <div class="portal-box">
+            <h1>MEMBER PORTAL</h1>
+            <p class="description">Private Access to the Sherlock Holmes Society</p>
+
+            <form>
+                <label>Email Address</label>
+                <input type="email" placeholder="member@bakerstreet.co.uk" required>
+
+                <label>Password</label>
+                <input type="password" placeholder="••••••••" required>
+
+                <button class="submit">ENTER THE SOCIETY</button>
+            </form>
+        </div>
+    </div>
+
+    <footer>
+        © 2026 SHERLOCK HOLMES SOCIETY | BAKER STREET LONDON
+    </footer>
+</body>
+
+</html>

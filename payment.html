@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sherlock Holmes - Membership Payment</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Cinzel+Decorative:wght@700&family=Playfair+Display:wght@400;700&family=Cormorant+Garamond:wght@400;600&display=swap"
+        rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            background: linear-gradient(rgba(0, 0, 0, 0.3), rgba(0, 0, 0, 0.6)), url('image/london-dark.jpg') center/cover no-repeat fixed;
+            color: white;
+            font-family: 'Cormorant Garamond', serif;
+            overflow-x: hidden;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        nav {
+            position: sticky;
+            top: 0;
+            left: 0;
+            right: 0;
+            width: 100%;
+            padding: 16px 24px;
+            z-index: 1000;
+            background: linear-gradient(rgba(55, 38, 18, .90), rgba(35, 24, 10, .90));
+            border-bottom: 2px solid #d4af37;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
+        }
+
+        .menu {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .menu a {
+            color: #f1e2b6;
+            margin: 6px 18px;
+            text-decoration: none;
+            letter-spacing: 1.2px;
+            font-weight: bold;
+            transition: all .4s ease;
+            font-family: 'Cinzel Decorative', serif;
+            position: relative;
+            display: inline-block;
+        }
+
+        .menu a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -4px;
+            left: 50%;
+            background: #d4af37;
+            transition: width 0.3s ease, left 0.3s ease;
+        }
+
+        .menu a:hover {
+            color: #d4af37;
+            text-shadow: 0 0 5px #d4af37;
+            transform: translateY(-2px);
+        }
+
+        .menu a:hover::after {
+            width: 100%;
+            left: 0;
+        }
+
+        .membership-container {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 120px 20px 60px;
+        }
+
+        .membership-card {
+            background: rgba(0, 0, 0, 0.568);
+            max-width: 700px;
+            width: min(720px, 95vw);
+            border-radius: 18px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.5);
+            border: 2px solid rgba(212, 175, 55, 0.4);
+            overflow: hidden;
+            position: relative;
+            animation: riseIn 1.8s cubic-bezier(.2, .9, .2, 1) forwards;
+            opacity: 0;
+        }
+
+        .card-header {
+            text-align: center;
+            padding: 40px 45px 30px;
+            border-bottom: 2px solid rgba(212, 175, 55, 0.3);
+        }
+
+        .card-title {
+            font-family: 'Cinzel Decorative', serif;
+            font-size: 2.4rem;
+            color: #d4af37;
+            letter-spacing: 2px;
+            margin-bottom: 8px;
+            font-weight: 700;
+            text-shadow: 2px 2px 8px #000;
+        }
+
+        .card-subtitle {
+            font-family: 'Playfair Display', serif;
+            font-size: 0.95rem;
+            color: #d4af37;
+            font-style: italic;
+            letter-spacing: 1px;
+        }
+
+        .pricing-section {
+            background: rgba(255, 255, 255, 0.08);
+            padding: 25px 45px;
+            text-align: center;
+        }
+
+        .pricing-label {
+            font-family: 'Cinzel', serif;
+            font-size: 0.8rem;
+            color: #f1e2b6;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 12px;
+        }
+
+        .pricing-select {
+            width: 100%;
+            padding: 16px 20px;
+            font-family: 'Playfair Display', serif;
+            font-size: 1rem;
+            color: #fff;
+            background: rgb(0, 0, 0);
+            border: rgba(255, 255, 255, 0.6);
+            border-radius: 5px;
+            cursor: pointer;
+            appearance: none;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%23f1e2b6' d='M6 9L1 4h10z'/%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-position: right 15px center;
+            padding-right: 40px;
+        }
+
+        .pricing-select:focus {
+            outline: none;
+            box-shadow: 0 0 8px rgba(212, 175, 55, 0.35);
+        }
+
+        .amount-display {
+            font-family: 'Playfair Display', serif;
+            font-size: 3rem;
+            color: #d4af37;
+            font-weight: 700;
+            margin-top: 20px;
+            text-shadow: 2px 2px 8px #000;
+        }
+
+        .payment-details {
+            padding: 40px 45px 30px;
+        }
+
+        .field-group {
+            margin-bottom: 25px;
+        }
+
+        .field-label {
+            display: block;
+            font-family: 'Cinzel', serif;
+            font-size: 0.9rem;
+            color: #e0d4b0;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            margin-bottom: 8px;
+            font-weight: 600;
+            text-shadow: 1px 1px 3px #000;
+        }
+
+        .field-input {
+            width: 100%;
+            padding: 20px;
+            font-family: 'Playfair Display', serif;
+            font-size: 1rem;
+            color: #fff;
+            background: rgba(255, 255, 255, 0.135);
+            border: rgba(255, 255, 255, 0.6);
+            border-radius: 5px;
+            transition: 0.3s ease;
+        }
+
+        .field-input:focus {
+            outline: none;
+            box-shadow: 0 0 8px rgba(212, 175, 55, 0.35);
+        }
+
+        .field-input::placeholder {
+            color: #ffffff9f;
+            font-style: italic;
+        }
+
+        .field-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+        }
+
+        .action-section {
+            padding: 0 45px 40px;
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 16px 18px;
+            background: linear-gradient(90deg, #d4af37, #b88a25);
+            color: #111;
+            font-family: 'Cinzel', serif;
+            font-size: 1rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            border: none;
+            cursor: pointer;
+            transition: 0.3s ease;
+            font-weight: 700;
+            box-shadow: 0 10px 25px rgba(212, 175, 55, 0.25);
+            border-radius: 10px;
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-3px);
+            filter: brightness(1.1);
+            box-shadow: 0 0 15px rgba(255, 209, 58, 0.6),
+                0 0 30px rgba(245, 199, 47, 0.801);
+        }
+
+        .card-footer {
+            text-align: center;
+            padding: 20px 45px 30px;
+            font-family: 'Cinzel', serif;
+            font-size: 0.85rem;
+            color: #d4af37;
+            border-top: 2px solid rgba(212, 175, 55, 0.3);
+            letter-spacing: 1px;
+        }
+
+        .back-link {
+            color: #d4af37;
+            text-decoration: underline;
+            cursor: pointer;
+            transition: color 0.3s;
+        }
+
+        .back-link:hover {
+            color: #f1e2b6;
+        }
+
+        .verification-badge {
+            position: absolute;
+            bottom: 28px;
+            right: 30px;
+            width: 90px;
+            height: 90px;
+            border: 3px solid rgba(212, 175, 55, 0.6);
+            border-radius: 50%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            transform: rotate(15deg);
+            background: rgba(0, 0, 0, 0.2);
+        }
+
+        .badge-text {
+            font-family: 'Cinzel', serif;
+            color: rgba(212, 175, 55, 0.7);
+            font-size: 0.65rem;
+            font-weight: bold;
+            text-align: center;
+            line-height: 1.2;
+            letter-spacing: 1px;
+        }
+
+        @keyframes riseIn {
+            from {
+                opacity: 0;
+                transform: translateY(70px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .warrant-title {
+                font-size: 1.6rem;
+                letter-spacing: 2px;
+            }
+
+            .warrant-subtitle {
+                font-size: 0.8rem;
+            }
+
+            .price-display {
+                font-size: 2.4rem;
+            }
+
+            .field-row {
+                grid-template-columns: 1fr;
+                gap: 25px;
+            }
+
+            .verification-badge {
+                width: 75px;
+                height: 75px;
+                bottom: 20px;
+                right: 20px;
+            }
+
+            .badge-text {
+                font-size: 0.6rem;
+            }
+
+            .card-header,
+            .payment-details,
+            .action-section,
+            .card-footer {
+                padding-left: 25px;
+                padding-right: 25px;
+            }
+
+            .pricing-section {
+                padding-left: 25px;
+                padding-right: 25px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <nav>
+        <div class="menu">
+            <a href="index.html">HOME</a>
+            <a href="history.html">HISTORY</a>
+            <a href="museum.html">MUSEUM</a>
+            <a href="gallery.html">GALLERY</a>
+            <a href="news.html">NEWS</a>
+            <a href="shop.html">SHOP</a>
+            <a href="payment.html">PAYMENT</a>
+            <a href="application.html">APPLICATION</a>
+            <a href="portal.html">MEMBER PORTAL</a>
+        </div>
+    </nav>
+
+
+    <div class="membership-container">
+        <div class="membership-card">
+            <div class="card-header">
+                <h1 class="card-title">MEMBERSHIP WARRANT</h1>
+                <p class="card-subtitle">The Sherlock Holmes Society | 221B Baker St. London</p>
+            </div>
+
+            <div class="pricing-section">
+                <label class="pricing-label">Select Your Region Currency</label>
+                <select class="pricing-select" id="currencySelect">
+                    <option value="USD" data-symbol="$" data-amount="50.00">International (USD)</option>
+                    <option value="LKR" data-symbol="Rs." data-amount="16,250.00">Sri Lanka (LKR)</option>
+                    <option value="GBP" data-symbol="£" data-amount="40.00">United Kingdom (GBP)</option>
+                    <option value="EUR" data-symbol="€" data-amount="46.00">Europe (EUR)</option>
+                    <option value="AUD" data-symbol="A$" data-amount="75.00">Australia (AUD)</option>
+                </select>
+                <div class="amount-display" id="priceDisplay">$ 50.00</div>
+            </div>
+
+
+            <form class="payment-details" id="paymentForm">
+                <div class="field-group">
+                    <label class="field-label" for="fullName">Applicant Full Name</label>
+                    <input type="text" id="fullName" class="field-input" placeholder="John H. Watson" required>
+                </div>
+
+                <div class="field-group">
+                    <label class="field-label" for="cardNumber">Card Number</label>
+                    <input type="text" id="cardNumber" class="field-input" placeholder="0000 0000 0000 0000"
+                        maxlength="19" required>
+                </div>
+
+                <div class="field-row">
+                    <div class="field-group">
+                        <label class="field-label" for="expiryDate">Expiry Date</label>
+                        <input type="text" id="expiryDate" class="field-input" placeholder="MM / YY" maxlength="7"
+                            required>
+                    </div>
+
+                    <div class="field-group">
+                        <label class="field-label" for="cvv">Security Code (CVV)</label>
+                        <input type="text" id="cvv" class="field-input" placeholder="***" maxlength="4" required>
+                    </div>
+                </div>
+            </form>
+
+
+            <div class="action-section">
+                <button type="submit" class="submit-btn" onclick="handlePayment(event)">Authorize Transfer</button>
+            </div>
+
+            <div class="card-footer">
+                <p>This transaction is encrypted via 1895 Secure Protocol.</p>
+                <a href="index.html" class="back-link">Return to Society Chambers</a>
+            </div>
+
+            <div class="verification-badge">
+                <div class="badge-text">OFFICIAL<br>REGISTR</div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.getElementById('currencySelect').addEventListener('change', function () {
+            const selectedOption = this.options[this.selectedIndex];
+            const symbol = selectedOption.getAttribute('data-symbol');
+            const amount = selectedOption.getAttribute('data-amount');
+            document.getElementById('priceDisplay').textContent = symbol + ' ' + amount;
+        });
+    </script>
+</body>
+
+</html>

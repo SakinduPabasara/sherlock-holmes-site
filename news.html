@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sherlock Holmes - News</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&amp;family=Cinzel+Decorative:wght@700&amp;family=Playfair+Display:wght@400;700&amp;family=Cormorant+Garamond:wght@400;600&amp;display=swap"
+        rel="stylesheet">
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            width: 100%;
+            padding: 16px 24px;
+            z-index: 1000;
+            background: linear-gradient(rgba(55, 38, 18, .90),
+                    rgba(35, 24, 10, .90));
+            border-bottom: 2px solid #d4af37;
+        }
+
+        .menu {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .menu a {
+            color: #f1e2b6;
+            margin: 6px 18px;
+            text-decoration: none;
+            letter-spacing: 1.2px;
+            font-weight: bold;
+            transition: .4s ease;
+            font-family: 'Cinzel Decorative', serif;
+            position: relative;
+            display: inline-block;
+        }
+
+        .menu a:hover {
+            color: #d4af37;
+            text-shadow: 0 0 8px #d4af37;
+            transform: translateY(-2px);
+        }
+
+        .menu a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -4px;
+            left: 50%;
+            background: #d4af37;
+            transition: width 0.3s ease, left 0.3s ease;
+        }
+
+        .menu a:hover::after {
+            width: 100%;
+            left: 0;
+        }
+
+
+        body,
+        html {
+            margin: 0;
+            padding: 0;
+            background: #0b0b0b;
+            color: #f1e2b6;
+            font-family: 'Cormorant Garamond', serif;
+            overflow-x: hidden;
+        }
+
+        .news-bg {
+            position: fixed;
+            inset: 0;
+            background:
+                radial-gradient(1200px 600px at 30% 20%, rgba(212, 175, 55, 0.12), transparent 60%),
+                linear-gradient(rgba(0, 0, 0, 0.82), rgba(0, 0, 0, 0.94)),
+                url('image/london-dark.jpg') center/cover no-repeat fixed;
+            z-index: -1;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 70px auto 0 auto;
+            display: grid;
+            grid-template-columns: 340px 1fr;
+            gap: 34px;
+            padding: 0 20px;
+            align-items: start;
+        }
+
+        @keyframes riseIn {
+            from {
+                opacity: 0;
+                transform: translateY(40px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+
+        .side-image {
+            position: sticky;
+            top: 110px;
+            align-self: flex-start;
+            animation: riseIn 0.8s ease-out;
+            height: fit-content;
+        }
+
+        .side-image img {
+            width: 100%;
+            height: auto;
+            border: 2.5px solid #d4af37;
+            box-shadow: 0 15px 40px rgba(212, 175, 55, 0.35);
+            display: block;
+            border-radius: 6px;
+            transition: all 0.4s ease;
+        }
+
+        .side-image img:hover {
+            box-shadow: 0 25px 60px rgba(212, 175, 55, 0.5);
+            transform: translateY(-4px);
+        }
+
+
+        .side-image p {
+            margin: 16px 0 0;
+            padding: 20px 18px;
+            border-radius: 6px;
+            background: rgba(0, 0, 0, 0.6);
+            border: 1.5px solid rgba(212, 175, 55, 0.4);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            text-align: center;
+            color: #f1e2b6;
+            font-family: 'Playfair Display', serif;
+            font-style: italic;
+            font-size: 16px;
+            line-height: 1.8;
+            letter-spacing: 0.5px;
+            transition: all 0.3s ease;
+        }
+
+        .side-image p:hover {
+            border-color: rgba(212, 175, 55, 0.7);
+            background: rgba(0, 0, 0, 0.75);
+            color: #d4af37;
+        }
+
+        .hero {
+            min-width: 0;
+            padding-top: 40px;
+        }
+
+        .title {
+            text-align: center;
+            margin-top: 0;
+            margin-bottom: 40px;
+            padding: 60px 40px 50px;
+            border: 2.5px solid #d4af37;
+            background: linear-gradient(rgba(0, 0, 0, 0.55), rgba(0, 0, 0, 0.85)), url('image/news-header-bg.jpg') center/cover no-repeat;
+            box-shadow: inset 0 0 80px rgba(0, 0, 0, 0.9), 0 20px 60px rgba(0, 0, 0, 0.8);
+            position: relative;
+            overflow: hidden;
+            border-radius: 8px;
+            animation: riseIn 0.8s ease-out;
+        }
+
+        .title::after {
+            content: "";
+            position: absolute;
+            inset: -2px;
+            background: radial-gradient(600px 200px at 50% 0%, rgba(212, 175, 55, 0.18), transparent 60%);
+            pointer-events: none;
+        }
+
+        .title h1 {
+            font-family: 'Cinzel Decorative', serif;
+            font-size: clamp(36px, 5vw, 72px);
+            color: #d4af37;
+            margin: 0 0 20px 0;
+            letter-spacing: 3px;
+            text-shadow: 0 12px 30px rgba(0, 0, 0, 0.95), 0 0 25px rgba(212, 175, 55, 0.4);
+            font-weight: 700;
+        }
+
+        .date {
+            color: #f1e2b6;
+            font-family: 'Playfair Display', serif;
+            font-style: italic;
+            letter-spacing: 2px;
+            font-weight: 600;
+            display: inline-block;
+            padding: 12px 20px;
+            border-radius: 4px;
+            background: rgba(0, 0, 0, 0.5);
+            border: 1.5px solid rgba(212, 175, 55, 0.4);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            font-size: 14px;
+            transition: all 0.3s ease;
+        }
+
+        .date:hover {
+            color: #d4af37;
+            border-color: rgba(212, 175, 55, 0.7);
+            background: rgba(0, 0, 0, 0.65);
+        }
+
+        .fact {
+            background: rgba(212, 175, 55, 0.1);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            padding: 36px;
+            margin-bottom: 28px;
+            border: 1.5px solid rgba(212, 175, 55, 0.35);
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.6), inset 0 1px 0 rgba(212, 175, 55, 0.1);
+            position: relative;
+            overflow: hidden;
+            transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+            border-radius: 8px;
+            animation: riseIn 0.8s ease-out;
+        }
+
+        .fact::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(135deg, rgba(212, 175, 55, 0.1) 0%, transparent 50%);
+            pointer-events: none;
+            opacity: 0;
+            transition: opacity 0.35s ease;
+        }
+
+        .fact:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 25px 60px rgba(212, 175, 55, 0.3), inset 0 1px 0 rgba(212, 175, 55, 0.2);
+            border-color: rgba(212, 175, 55, 0.6);
+            background: rgba(212, 175, 55, 0.15);
+        }
+
+        .fact:hover::before {
+            opacity: 0.5;
+        }
+
+        .fact-topic {
+            font-family: 'Cinzel', serif;
+            font-size: 11px;
+            font-weight: bold;
+            color: #d4af37;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding-bottom: 16px;
+            margin-bottom: 18px;
+            border-bottom: 1.5px solid rgba(212, 175, 55, 0.3);
+        }
+
+        .fact-topic::before {
+            content: "";
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: #d4af37;
+            box-shadow: 0 0 8px 2px rgba(212, 175, 55, 0.25);
+        }
+
+        .fact h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(24px, 3vw, 36px);
+            margin: 8px 0 18px;
+            font-weight: 700;
+            line-height: 1.4;
+            color: #f1e2b6;
+            transition: color 0.3s ease;
+        }
+
+        .fact:hover h2 {
+            color: #d4af37;
+        }
+
+        .fact p {
+            margin: 0;
+            font-size: clamp(15px, 2vw, 18px);
+            line-height: 1.85;
+            color: rgba(241, 226, 182, 0.9);
+            text-align: justify;
+            font-family: 'Cormorant Garamond', serif;
+        }
+
+        footer {
+            text-align: center;
+            padding: 50px 12px;
+            color: #d4af37;
+            border-top: 2px solid rgba(212, 175, 55, 0.3);
+            background: linear-gradient(to bottom, rgba(0, 0, 0, 0) 0%, rgba(0, 0, 0, 0.9) 100%);
+            font-family: 'Cinzel', serif;
+            letter-spacing: 1.5px;
+            margin-top: 80px;
+        }
+
+        footer p {
+            margin: 0;
+            font-size: 0.95rem;
+        }
+
+        @media (max-width: 980px) {
+            .container {
+                grid-template-columns: 1fr;
+            }
+
+            .side-image {
+                position: static;
+            }
+
+            .title {
+                margin-bottom: 24px;
+            }
+        }
+
+        @media (max-width: 640px) {
+            .container {
+                margin: 70px auto 20px;
+                gap: 20px;
+            }
+
+            .side-image img {
+                border: 2px solid #d4af37;
+            }
+
+            .title {
+                padding: 30px 20px;
+            }
+
+            .title h1 {
+                font-size: 28px;
+            }
+
+            .fact {
+                padding: 20px;
+                margin-bottom: 16px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <nav>
+        <div class="menu">
+            <a href="index.html">HOME</a>
+            <a href="history.html">HISTORY</a>
+            <a href="museum.html">MUSEUM</a>
+            <a href="gallery.html">GALLERY</a>
+            <a href="news.html">NEWS</a>
+            <a href="shop.html">SHOP</a>
+            <a href="payment.html">PAYMENT</a>
+            <a href="application.html">APPLICATION</a>
+            <a href="portal.html">MEMBER PORTAL</a>
+        </div>
+    </nav>
+
+    <div class="container">
+        <div class="side-image">
+            <img src="image/news-sidebar.jpg" alt="Sherlock Holmes Intelligence">
+            <p>
+                "The world is full of obvious things which nobody by any chance ever observes."
+            </p>
+        </div>
+
+        <main class="hero">
+            <div class="title">
+                <h1>The Baker Street Gazette</h1>
+                <div class="date">LONDON, SATURDAY, JANUARY 28, 2026</div>
+            </div>
+
+            <div class="fact">
+                <span class="fact-topic">Breaking Intelligence • Jan 2026</span>
+                <h2>The Digital Rebirth of 221B</h2>
+                <p>
+                    Today marks the official integration of Victorian logic into the digital era. The Baker Street
+                    Society has successfully digitized the long-lost "Intelligence Notes" of Arthur Conan Doyle. Members
+                    worldwide
+                    can now access these encrypted manuscripts via our secure portal, bridging a gap of over a century
+                    in
+                    detective science.
+                </p>
+            </div>
+
+            <div class="fact">
+                <span class="fact-topic">Historical Archive • 1887 - 1927</span>
+                <h2>Doyle's Golden Pen: 40 Years of Mystery</h2>
+                <p>
+                    From the publication of 'A Study in Scarlet' to the final strokes of 'The Case-Book of Sherlock
+                    Holmes', the literary world witnessed a revolution. Documents recovered from Doyle's estate reveal
+                    that the
+                    detective was almost retired in 1893, but the public's overwhelming demand forced a miraculous
+                    return from the
+                    Reichenbach Falls.
+                </p>
+            </div>
+
+            <div class="fact">
+                <span class="fact-topic">Legacy Tribute • July 7, 1930</span>
+                <h2>The Knight of Baker Street Passes</h2>
+                <p>
+                    Sir Arthur Conan Doyle passed away at Windlesham, leaving a legacy that defies time. While the
+                    master storyteller is gone, his creation continues to outlive reality itself. Reports from the 1930s
+                    suggest that letters addressed to Sherlock Holmes were arriving by the hundreds, a trend that
+                    continues into the
+                    21st century.
+                </p>
+            </div>
+        </main>
+    </div>
+
+    <footer>
+        <p>© 2026 SHERLOCK HOLMES SOCIETY | BAKER STREET LONDON</p>
+    </footer>
+</body>
+
+</html>

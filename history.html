@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sherlock Holmes - History</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Playfair+Display:wght@400;700&family=Cormorant+Garamond:wght@400;600&display=swap"
+        rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=UnifrakturMaguntia&display=swap" rel="stylesheet">
+
+    <style>
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            background: #0b0b0b;
+            color: white;
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+            font-family: 'Cormorant Garamond', serif;
+        }
+
+
+        nav {
+            position: sticky;
+            top: 0;
+            left: 0;
+            right: 0;
+            width: 100%;
+            padding: 16px 24px;
+            z-index: 1000;
+            background: linear-gradient(rgba(55, 38, 18, .90),
+                    rgba(35, 24, 10, .90));
+            border-bottom: 2px solid #d4af37;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
+        }
+
+        .menu {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .menu a {
+            color: #f1e2b6;
+            margin: 6px 18px;
+            text-decoration: none;
+            letter-spacing: 1.2px;
+            font-weight: bold;
+            transition: all .4s ease;
+            font-family: 'Cinzel Decorative', serif;
+            position: relative;
+            display: inline-block;
+        }
+
+        .menu a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -4px;
+            left: 50%;
+            background: #d4af37;
+            transition: width 0.3s ease, left 0.3s ease;
+        }
+
+        .menu a:hover {
+            color: #d4af37;
+            text-shadow: 0 0 5px #d4af37;
+            transform: translateY(-2px);
+        }
+
+        .menu a:hover::after {
+            width: 100%;
+            left: 0;
+        }
+
+        .top-banner {
+            max-width: 100%;
+            height: 350px;
+            background: url('image/history-hero.jpg') center/cover no-repeat;
+            border-bottom: 2px solid #d4af37;
+            overflow: hidden;
+            position: relative;
+            box-shadow: inset 0 -30px 60px rgba(0, 0, 0, 0.6);
+        }
+
+        .top-banner::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to bottom, rgba(0, 0, 0, 0.2) 0%, rgba(0, 0, 0, 0.5) 100%);
+            pointer-events: none;
+        }
+
+        .hero-history {
+            height: 40vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            opacity: 0;
+            animation: fadeInUp 1.2s ease-out 0.3s forwards;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(40px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .hero-history h1 {
+            font-family: 'UnifrakturMaguntia', cursive;
+            font-size: clamp(3rem, 8vw, 6rem);
+            color: #d4af37;
+            text-shadow: 0 0 20px rgba(212, 175, 55, 0.5), 0 4px 8px rgba(0, 0, 0, 0.8);
+            margin: 0;
+            animation: goldPulse 4s ease-in-out infinite alternate;
+        }
+
+        @keyframes goldPulse {
+            from {
+                text-shadow: 0 0 15px rgba(212, 175, 55, 0.4), 0 4px 8px rgba(0, 0, 0, 0.8);
+            }
+
+            to {
+                text-shadow: 0 0 35px rgba(212, 175, 55, 0.8), 0 0 60px rgba(197, 160, 33, 0.4), 0 4px 8px rgba(0, 0, 0, 0.8);
+            }
+        }
+
+        .hero-history p {
+            font-family: 'Playfair Display', serif;
+            font-style: italic;
+            font-size: 24px;
+            color: #d4af37;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.8);
+            margin-top: 15px;
+        }
+
+        .content-wrapper {
+            background: #f1e6cf;
+            border: 4px solid #d4af37;
+            margin: -50px auto 100px;
+            max-width: 85%;
+            padding: clamp(32px, 6vw, 90px);
+            position: relative;
+            box-shadow:
+                0 20px 60px rgba(0, 0, 0, 0.6),
+                inset 0 1px 0 rgba(255, 255, 255, 0.3);
+            opacity: 0;
+            animation: fadeInUp 1s ease-out 0.6s forwards;
+        }
+
+        .content-wrapper::before {
+            content: '';
+            position: absolute;
+            inset: -4px;
+            border: 1px solid rgba(212, 175, 55, 0.3);
+            pointer-events: none;
+        }
+
+        .content-wrapper article {
+            position: relative;
+        }
+
+        .content-wrapper h2 {
+            border-bottom: 1px solid #333;
+            font-family: 'Cinzel', serif;
+            padding-bottom: 10px;
+            margin-top: 50px;
+            color: #630a0a;
+            position: relative;
+            opacity: 0;
+            animation: slideInLeft 0.8s ease-out forwards;
+            animation-delay: calc(var(--order, 0) * 0.15s + 0.8s);
+        }
+
+        .content-wrapper h2:first-of-type {
+            --order: 0;
+        }
+
+        .content-wrapper h2:nth-of-type(2) {
+            --order: 1;
+        }
+
+        .content-wrapper h2:nth-of-type(3) {
+            --order: 2;
+        }
+
+        .content-wrapper h2:nth-of-type(4) {
+            --order: 3;
+        }
+
+        .content-wrapper h2:nth-of-type(5) {
+            --order: 4;
+        }
+
+        .content-wrapper h2:nth-of-type(6) {
+            --order: 5;
+        }
+
+        @keyframes slideInLeft {
+            from {
+                opacity: 0;
+                transform: translateX(-30px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        .content-wrapper h2::before {
+            content: '◆';
+            position: absolute;
+            left: -25px;
+            color: #d4af37;
+            font-size: 0.7em;
+            opacity: 0.6;
+        }
+
+        .content-wrapper p {
+            color: #1a1a1a;
+            font-size: 20px;
+            line-height: 1.8;
+            text-align: justify;
+            position: relative;
+            opacity: 0;
+            animation: fadeIn 0.8s ease-out forwards;
+            animation-delay: calc(var(--p-order, 0) * 0.1s + 1s);
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+
+            to {
+                opacity: 1;
+            }
+        }
+
+        .content-wrapper p:first-of-type {
+            --p-order: 0;
+        }
+
+        .content-wrapper p:nth-of-type(2) {
+            --p-order: 1;
+        }
+
+        .content-wrapper p:nth-of-type(3) {
+            --p-order: 2;
+        }
+
+        .content-wrapper p:nth-of-type(4) {
+            --p-order: 3;
+        }
+
+        .content-wrapper p:nth-of-type(5) {
+            --p-order: 4;
+        }
+
+        .content-wrapper p:nth-of-type(6) {
+            --p-order: 5;
+        }
+
+        .drop-cap::first-letter {
+            float: left;
+            font-size: 4.5em;
+            line-height: 0.85;
+            margin: 0.05em 0.1em 0 0;
+            color: #630a0a;
+            font-family: 'UnifrakturMaguntia', cursive;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+        }
+
+        .content-wrapper i {
+            color: #8b0000;
+            font-weight: 600;
+        }
+
+        footer {
+            text-align: center;
+            padding: 50px 12px;
+            color: #d4af37;
+            border-top: 2px solid rgba(212, 175, 55, 0.3);
+            background: linear-gradient(to bottom, rgba(0, 0, 0, 0) 0%, rgba(0, 0, 0, 0.9) 100%);
+            font-family: 'Cinzel', serif;
+            letter-spacing: 1.5px;
+            margin-top: 80px;
+            position: relative;
+        }
+
+        footer::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 200px;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, #d4af37, transparent);
+        }
+
+        footer p {
+            margin: 0;
+            font-size: 0.95rem;
+            opacity: 0.9;
+            transition: opacity 0.3s ease;
+        }
+
+        footer p:hover {
+            opacity: 1;
+        }
+
+        .decorative-divider {
+            text-align: center;
+            margin-top: 60px;
+            opacity: 0;
+            animation: fadeIn 1s ease-out 1.5s forwards;
+        }
+
+        .decorative-divider span {
+            font-family: 'Cinzel', serif;
+            font-size: 40px;
+            color: #d4af37;
+            text-shadow: 0 0 10px rgba(212, 175, 55, 0.3);
+            display: inline-block;
+            animation: rotate 8s ease-in-out infinite;
+        }
+
+        @keyframes rotate {
+
+            0%,
+            100% {
+                transform: rotate(0deg);
+            }
+
+            50% {
+                transform: rotate(360deg);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .content-wrapper {
+                max-width: 95%;
+                margin: -30px auto 60px;
+            }
+
+            .content-wrapper h2::before {
+                display: none;
+            }
+
+            .hero-history {
+                height: 30vh;
+            }
+
+            .top-banner {
+                height: 250px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <nav>
+        <div class="menu">
+            <a href="index.html">HOME</a>
+            <a href="history.html">HISTORY</a>
+            <a href="museum.html">MUSEUM</a>
+            <a href="gallery.html">GALLERY</a>
+            <a href="news.html">NEWS</a>
+            <a href="shop.html">SHOP</a>
+            <a href="payment.html">PAYMENT</a>
+            <a href="application.html">APPLICATION</a>
+            <a href="portal.html">MEMBER PORTAL</a>
+        </div>
+    </nav>
+
+    <div class="top-banner"></div>
+
+    <section class="hero-history">
+        <h1>The Chronicles</h1>
+        <p>The Life & Times of Sir Arthur Conan Doyle</p>
+    </section><br><br>
+
+
+
+    <div class="content-wrapper">
+        <article>
+            <h2 style="margin-top: 0;">1859 — The Birth of a Visionary</h2>
+            <p class="drop-cap">
+                On May 22, 1859, Arthur Ignatius Conan Doyle was born in Edinburgh, Scotland. Born to a family of Irish
+                descent with a rich artistic background, his childhood was deeply influenced by his mother’s
+                storytelling.
+                It was during his medical studies at the University of Edinburgh that he met Dr. Joseph Bell, whose
+                extraordinary ability to deduce facts from minor details became the direct inspiration for the character
+                of
+                Sherlock Holmes.
+            </p>
+
+            <h2>1887 — A Study in Scarlet</h2>
+            <p>
+                While struggling as a doctor in Southsea, Doyle turned to writing. In 1887, the world was introduced to
+                Sherlock Holmes and Dr. John Watson in <i>'A Study in Scarlet'</i>. This novel established the iconic
+                221B
+                Baker Street address and the unique dynamic between the analytical detective and his loyal chronicler.
+                Although initially overlooked, the character soon captured the imagination of the Victorian public.
+            </p>
+
+            <h2>The Golden Era and 'The Strand'</h2>
+            <p>
+                The true explosion of popularity came in 1891 when Doyle began writing short stories for <i>The Strand
+                    Magazine</i>. Collected as <i>'The Adventures of Sherlock Holmes'</i>, these tales—including <i>'A
+                    Scandal in Bohemia'</i> and <i>'The Red-Headed League'</i>—made Holmes a cultural phenomenon.
+                Doyle's
+                writing combined thrilling mysteries with the atmosphere of foggy London, creating a world that felt
+                both
+                dangerous and intellectually stimulating.
+            </p>
+
+            <h2>1893 — The Reichenbach Tragedy</h2>
+            <p>
+                By 1893, Doyle felt burdened by his creation, believing Holmes prevented him from focusing on more
+                "serious"
+                historical novels. In <i>'The Final Problem'</i>, he famously sent Holmes and his arch-nemesis Professor
+                Moriarty over the Reichenbach Falls. The public reaction was unprecedented; thousands of readers
+                cancelled
+                their subscriptions to The Strand, and many wore black armbands in mourning.
+            </p>
+
+            <h2>1901 — The Hound of the Baskervilles</h2>
+            <p>
+                After nearly a decade of resistance, Doyle returned to Holmes. In 1901, he published <i>'The Hound of
+                    the
+                    Baskervilles'</i>, set before the events of Reichenbach. The immense success of this gothic
+                masterpiece
+                eventually led to <i>'The Return of Sherlock Holmes'</i> in 1903, where the detective was revealed to
+                have
+                survived. Doyle continued to write Holmes stories until 1927, completing four novels and 56 short
+                stories.
+            </p>
+
+            <h2>1930 — 2026: An Eternal Legacy</h2>
+            <p>
+                Sir Arthur Conan Doyle passed away in 1930, but his legacy as the father of modern detective fiction is
+                immortal. Sherlock Holmes is not just a character; he is a symbol of logical reasoning. From the gaslit
+                streets of the 19th century to the digital archives of 2026, the Baker Street Chronicles continue to
+                inspire
+                new generations of detectives, writers, and dreamers.
+            </p>
+        </article>
+
+        <div class="decorative-divider">
+            <span>❧</span>
+        </div>
+    </div>
+
+
+    <footer>
+        <p>© 2026 SHERLOCK HOLMES SOCIETY | BAKER STREET LONDON</p>
+    </footer>
+
+</body>
+
+</html>

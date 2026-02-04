@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sherlock Holmes - Museum</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Cinzel+Decorative:wght@700&family=Playfair+Display:wght@400;700&family=Cormorant+Garamond:wght@400;600&display=swap"
+        rel="stylesheet">
+    <style>
+        body {
+            margin: 0;
+            font-family: 'Cormorant Garamond', serif;
+            background-color: #0b0b0b;
+            background: linear-gradient(135deg, #0b0b0b 0%, #1a1a1a 100%);
+            color: #f1e2b6;
+            line-height: 1.8;
+            margin-right: 300px;
+        }
+
+        body::after {
+            content: "";
+            position: fixed;
+            top: 0;
+            right: 0;
+            width: 300px;
+            height: 100vh;
+            background-image: url("image/sidebar-decor.jpg");
+            background-size: cover;
+            background-position: center;
+            border-left: 2px solid #d4af37;
+            z-index: 5;
+        }
+
+        nav {
+            position: sticky;
+            top: 0;
+            padding: 16px 24px;
+            z-index: 1000;
+            background: linear-gradient(rgba(55, 38, 18, .90),
+                    rgba(35, 24, 10, .90));
+            border-bottom: 2px solid #d4af37;
+        }
+
+
+        .menu {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .menu a {
+            color: #f1e2b6;
+            margin: 6px 12px;
+            text-decoration: none;
+            letter-spacing: 1.2px;
+            font-weight: bold;
+            transition: .4s;
+            font-family: 'Cinzel Decorative', serif;
+
+        }
+
+        .menu a:hover {
+            color: #d4af37;
+            text-shadow: 0 0 5px #d4af37;
+            transform: translateY(-2px);
+        }
+
+        .menu a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -4px;
+            left: 50%;
+            background: #d4af37;
+            transition: width 0.3s ease, left 0.3s ease;
+        }
+
+        .menu a:hover::after {
+            width: 100%;
+            left: 0;
+        }
+
+        header {
+            min-height: 70vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            background: linear-gradient(rgba(0, 0, 0, 0.60), rgba(0, 0, 0, 0.75)), url("image/header-bg.jpg") center/cover no-repeat;
+            border-bottom: 3px solid #d4af37;
+            position: relative;
+            padding: 40px 20px;
+        }
+
+        .main-title {
+            font-family: 'Cinzel Decorative', serif;
+            font-size: clamp(44px, 6vw, 82px);
+            letter-spacing: 10px;
+            color: #d4af37;
+            text-shadow:
+                0 0 20px rgba(212, 175, 55, 0.9),
+                0 0 50px rgba(212, 175, 55, 0.4);
+            animation: titleRise 2.8s ease forwards;
+        }
+
+        .title {
+            font-size: 0.93 em;
+            font-family: 'Cinzel Decorative', serif;
+            display: block;
+            letter-spacing: 6px;
+            margin-top: 2px;
+            color: #f5e6b8;
+            animation: goldPulse 3s infinite alternate;
+        }
+
+        .location {
+            margin-top: 18px;
+            font-size: 22px;
+            font-style: italic;
+            color: #f1e7c6;
+            letter-spacing: 2px;
+            animation: fadeIn 3s ease forwards;
+        }
+
+        @keyframes titleRise {
+            0% {
+                opacity: 0;
+                transform: translateY(40px);
+            }
+
+            70% {
+                opacity: 1;
+                transform: translateY(-6px);
+            }
+
+            100% {
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes goldPulse {
+            from {
+                text-shadow: 0 0 10px #FDD017;
+            }
+
+            to {
+                text-shadow: 0 0 35px #FDD017, 0 0 60px #C5A021;
+            }
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+
+            to {
+                opacity: 1;
+            }
+        }
+
+        section {
+            padding: 60px 8% 80px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        h2 {
+            font-family: 'Cinzel', serif;
+            font-size: clamp(22px, 4vw, 32px);
+            color: #d4af37;
+            margin: 45px 0 20px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            font-weight: 700;
+        }
+
+        p {
+            font-size: clamp(15px, 2vw, 18px);
+            margin: 18px 0;
+            text-align: justify;
+            color: #f1e2b6;
+            line-height: 1.9;
+        }
+
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-top: 50px;
+        }
+
+        .gallery div {
+            background: linear-gradient(135deg, rgba(26, 26, 26, 0.9) 0%, rgba(13, 13, 13, 0.9) 100%);
+            border: 2px solid rgba(212, 175, 55, 0.3);
+            border-radius: 8px;
+            padding: 40px 25px;
+            color: #f1e2b6;
+            text-align: center;
+            font-style: italic;
+            font-family: 'Playfair Display', serif;
+            font-size: 18px;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .gallery div::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(135deg, rgba(212, 175, 55, 0.1) 0%, transparent 50%, rgba(212, 175, 55, 0.1) 100%);
+            opacity: 0;
+            transition: opacity 0.4s ease;
+        }
+
+        .gallery div:hover {
+            border-color: #d4af37;
+            box-shadow: 0 12px 40px rgba(212, 175, 55, 0.4), 0 0 60px rgba(212, 175, 55, 0.2);
+            transform: translateY(-8px);
+        }
+
+        .gallery div:hover::before {
+            opacity: 1;
+        }
+
+        footer {
+            border-top: 2px solid rgba(212, 175, 55, 0.3);
+            padding: 50px 40px;
+            text-align: center;
+            color: #d4af37;
+            letter-spacing: 1.5px;
+            background: linear-gradient(to bottom, rgba(0, 0, 0, 0) 0%, rgba(0, 0, 0, 0.95) 100%);
+            font-family: 'Cinzel', serif;
+        }
+
+        footer p {
+            text-align: center;
+            margin: 0;
+            font-size: 0.95rem;
+            color: #d4af37;
+        }
+
+        @media (max-width:900px) {
+            body {
+                margin-right: 0;
+            }
+
+            body::after {
+                display: none;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <nav>
+
+        <div class="menu">
+            <a href="index.html">HOME</a>
+            <a href="history.html">HISTORY</a>
+            <a href="museum.html">MUSEUM</a>
+            <a href="shop.html">SHOP</a>
+            <a href="portal.html">MEMBER PORTAL</a>
+        </div>
+    </nav>
+
+    <header>
+        <h1 class="main-title">SHERLOCK HOLMES</h1>
+        <h1 class="title">MUSEUM</h1>
+        <p class="location">221B Baker Street • London</p>
+    </header>
+
+
+    <section class="container">
+        <h2>The Sherlock Holmes Museum</h2>
+        <p>
+            The Sherlock Holmes Museum is dedicated to the world’s most famous consulting detective
+            and is located at the legendary address of 221B Baker Street in London. The historic
+            Georgian townhouse has been meticulously preserved to reflect the atmosphere of Victorian
+            England as described in the stories of Sir Arthur Conan Doyle.
+        </p>
+
+        <h2>The Residence at Baker Street</h2>
+        <p>
+            The museum faithfully recreates the living quarters of Sherlock Holmes and Dr. John Watson.
+            From the iconic sitting room overlooking Baker Street to the period furnishings and narrow
+            staircases, every detail evokes the late nineteenth century.
+        </p>
+
+        <h2>The Mind of a Consulting Detective</h2>
+        <p>
+            Visitors encounter Holmes’ personal belongings including his violin, chemical equipment,
+            handwritten notes, and the famous curved pipe. These artifacts symbolize the discipline,
+            intellect, and eccentric brilliance that defined Holmes’ investigative methods.
+        </p>
+
+        <h2>A Timeless Literary Legacy</h2>
+        <p>
+            More than a museum, 221B Baker Street stands as a tribute to one of literature’s greatest
+            characters. The Sherlock Holmes Museum celebrates the detective’s influence on crime
+            fiction, forensic science, and popular culture across generations.
+        </p>
+
+        <div class="gallery">
+            <div>The Curved Pipe of Holmes</div>
+            <div>The Deerstalker Hat</div>
+            <div>The Magnifying Glass</div>
+            <div>The Violin & Sheet Music</div>
+        </div>
+    </section>
+
+    <footer>
+        <p>© 2026 SHERLOCK HOLMES SOCIETY | BAKER STREET LONDON</p>
+    </footer>
+
+</body>
+
+</html>
